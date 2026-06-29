@@ -59,27 +59,7 @@ with st.sidebar:
         else:
             st.warning("Please provide both a Job Description and a CSV file.")
 
-    st.divider()
 
-    # Upload Test Results (second stage)
-    st.subheader("📥 Upload Test Results")
-    test_results_file = st.file_uploader("Upload Test Results CSV", type=["csv"], key="test_results")
-    if st.button("Submit Test Results"):
-        if test_results_file:
-            with st.spinner("Uploading test results..."):
-                try:
-                    files = {"file": (test_results_file.name, test_results_file.getvalue(), "text/csv")}
-                    res = requests.post(f"{API_BASE_URL}/upload-test-results", files=files)
-                    if res.status_code == 200:
-                        st.success(res.json()["message"])
-                        time.sleep(1)
-                        st.rerun()
-                    else:
-                        st.error(f"Error: {res.text}")
-                except Exception as e:
-                    st.error(f"Connection error: {e}")
-        else:
-            st.warning("Please upload a CSV file first.")
 
 # ==========================================
 # FETCH DATA
@@ -131,7 +111,7 @@ def color_status(val):
         return 'background-color: #1a2a4a; color: white'
 
 st.dataframe(
-    pipeline_df.style.applymap(color_status, subset=['Pipeline Stage']),
+    pipeline_df.style.map(color_status, subset=['Pipeline Stage']),
     use_container_width=True,
     height=400
 )
