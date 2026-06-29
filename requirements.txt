@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sqlalchemy
+pandas
+PyPDF2
+requests
+groq
+google-auth-oauthlib
+google-api-python-client
+python-dotenv
+streamlit
+openpyxl
