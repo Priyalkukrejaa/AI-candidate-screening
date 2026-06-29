@@ -4,7 +4,7 @@ import requests
 import time
 
 # --- CONSTANTS ---
-API_BASE_URL = "http://127.0.0.1:8000/api"
+API_BASE_URL = "https://ai-candidate-screening-production.up.railway.app/api"
 
 # --- PAGE CONFIG ---
 st.set_page_config(page_title="Visl ATS Dashboard", layout="wide")
